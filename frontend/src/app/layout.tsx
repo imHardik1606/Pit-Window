@@ -15,6 +15,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "F1 Pit Strategy Dashboard",
   description: "Live real-time telemetry analytics and pit window recommender system.",
+  icons: {
+    icon: "/logo.ico",
+  },
 };
 
 export default function RootLayout({

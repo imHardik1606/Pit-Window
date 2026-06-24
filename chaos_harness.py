@@ -8,7 +8,7 @@ from ingest_replay import replay
 
 # Configuration
 SERVICE_URL = "http://127.0.0.1:8000"
-DATA_FILE = "race_data_2023_6.json"
+DATA_FILE = "race_data_2026_7.json"
 CHAOS_LEVELS = [0.0, 0.05, 0.15, 0.30]
 HEALTH_POLL_INTERVAL = 1.0
 PROGRESS_INTERVAL = 100 # Print every 100 records
