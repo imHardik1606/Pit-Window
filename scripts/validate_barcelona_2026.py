@@ -10,10 +10,15 @@ Run: python validate_barcelona_2026.py [DRIVER]
 """
 import json
 import sys
+import os
+
+# Add backend directory to sys.path to find strategy_model
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../backend")))
+
 from strategy_model import PitStrategyModel
 
 DRIVER     = sys.argv[1] if len(sys.argv) > 1 else "NOR"
-DATA_FILE  = "race_data_2026_7.json"
+DATA_FILE  = os.path.abspath(os.path.join(os.path.dirname(__file__), "../data/race_data_2026_7.json"))
 TOTAL_LAPS = 66
 PIT_LOSS   = 19.0    # Barcelona pit lane ~18-20s
 FUEL_BURN  = 0.05

@@ -3,12 +3,17 @@ import time
 import requests
 import threading
 import os
+import sys
 import logging
+
+# Ensure parent directory and scripts directory are in sys.path
+sys.path.insert(0, os.path.dirname(__file__))
+
 from ingest_replay import replay
 
 # Configuration
 SERVICE_URL = "http://127.0.0.1:8000"
-DATA_FILE = "race_data_2026_7.json"
+DATA_FILE = os.path.abspath(os.path.join(os.path.dirname(__file__), "../data/race_data_2026_7.json"))
 CHAOS_LEVELS = [0.0, 0.05, 0.15, 0.30]
 HEALTH_POLL_INTERVAL = 1.0
 PROGRESS_INTERVAL = 100 # Print every 100 records
@@ -39,7 +44,11 @@ def run_chaos_test(level):
     # Internal tracker for "late" detection
     max_laps = {} # driver -> max_lap
     
-    log_filename = f"chaos_{int(level*100)}.log"
+    # Put log files in logs directory
+    logs_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../logs"))
+    os.makedirs(logs_dir, exist_ok=True)
+    log_filename = os.path.join(logs_dir, f"chaos_{int(level*100)}.log")
+    
     run_logger = logging.getLogger(f"Run_{level}")
     run_logger.setLevel(logging.INFO)
     handler = logging.FileHandler(log_filename, mode='w')

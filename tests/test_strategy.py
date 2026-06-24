@@ -1,5 +1,11 @@
 import pytest
 import json
+import os
+import sys
+
+# Add backend directory to sys.path to find strategy_model
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../backend")))
+
 from strategy_model import PitStrategyModel
 
 def test_degradation_slope_impact():

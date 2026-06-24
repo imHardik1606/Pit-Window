@@ -1,8 +1,15 @@
 import json
+import os
+import sys
+
+# Add backend directory to sys.path to find strategy_model
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../backend")))
+
 from strategy_model import PitStrategyModel
 
 def run_real_race_test():
-    with open("race_data_2023_6.json", "r") as f:
+    data_file = os.path.abspath(os.path.join(os.path.dirname(__file__), "../data/race_data_2023_6.json"))
+    with open(data_file, "r") as f:
         data = json.load(f)["records"]
 
     # Monaco 2023: Total 78 laps

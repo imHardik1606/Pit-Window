@@ -119,7 +119,9 @@ def replay(data, speed=1.0, chaos=None):
 if __name__ == "__main__":
     # Fetching 2023 Monaco GP (Round 6) as a representative sample
     try:
+        import os
         race_data = fetch_race_data(2026, 7)
-        export_json(race_data, "race_data_2026_7.json")
+        data_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), "../data"))
+        export_json(race_data, os.path.join(data_dir, "race_data_2026_7.json"))
     except Exception as e:
         print(f"Error fetching data: {e}")

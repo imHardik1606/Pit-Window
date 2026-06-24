@@ -3,6 +3,12 @@ validate_real_race.py  --  2023 Monaco GP offline validation
 ASCII-only output for Windows cp1252 terminal compatibility.
 """
 import json
+import os
+import sys
+
+# Add backend directory to sys.path to find strategy_model
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../backend")))
+
 from strategy_model import PitStrategyModel
 
 DRIVER      = "VER"
@@ -24,7 +30,8 @@ def run_validation():
     print("  Pit Window -- Real Race Validation | 2023 Monaco GP | Driver: %s" % DRIVER)
     print("=" * 92)
 
-    with open("race_data_2023_6.json") as f:
+    data_file = os.path.abspath(os.path.join(os.path.dirname(__file__), "../data/race_data_2023_6.json"))
+    with open(data_file) as f:
         all_records = json.load(f)["records"]
 
     laps = [r for r in all_records if r["driver"] == DRIVER]
