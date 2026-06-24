@@ -36,7 +36,7 @@ This engine ingests live-updating lap data, strips out the noise (like fuel burn
 
 ---
 
-## 🚀 Getting Started
+## 🚀 How to Run the Project
 
 ### Prerequisites
 *   Python 3.8+
@@ -53,28 +53,67 @@ Start the FastAPI server:
 ```bash
 python backend/service.py
 ```
-The backend server runs on `http://localhost:8000`.
+The backend server will run on `http://localhost:8000`. It acts as the ingestion and recommendation engine.
 
-### Step 3: Set Up and Start the Frontend Dashboard
+### Step 3: Start the Frontend Dashboard
 Navigate to the `frontend` folder, install npm packages, and run the Next.js development server:
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your web browser. You will see the **Live Connection** dashboard.
+Open [http://localhost:3000](http://localhost:3000) in your web browser. You will see the **Live Connection** dashboard connected to the backend.
 
-### Step 4: Stream Replay Telemetry
-To simulate a live race and feed telemetry into the dashboard, run the chaos test harness in a new terminal:
+### Step 4: Stream Live Race Replay Telemetry
+To simulate a live race and stream telemetry into the backend (which in turn updates the dashboard in real-time), run the chaos test harness in a new terminal:
 ```bash
 python scripts/chaos_harness.py
 ```
+This feeds telemetry data from the `data/` directory while injecting simulated network chaos (packet loss, duplication, and out-of-order delivery) to demonstrate system resilience.
+
+---
+
+## 🛠️ Testing & Validation
+
+### Running Unit Tests
+Validate model constraints, lookahead verification, confidence flags, and linear regressions by running:
+```bash
+pytest tests/test_strategy.py
+```
+
+### Running Offline Strategy Validation
+To validate predictions against a specific driver's entire race history and print detailed lap-by-lap metrics:
+
+*   **For 2026 Barcelona GP** (runs for driver "NOR" by default, or pass any 3-letter driver code):
+    ```bash
+    python scripts/validate_barcelona_2026.py NOR
+    ```
+*   **For 2023 Monaco GP** (validates Max Verstappen "VER"):
+    ```bash
+    python scripts/validate_real_race.py
+    ```
+*   **For Quick Verification** (compares Verstappen's real pit lap with predictions up to lap 20):
+    ```bash
+    python scripts/run_real_test.py
+    ```
+
+### Ingesting Custom F1 Sessions
+To download telemetry for a custom F1 year/round index to use as simulation data:
+1. Open `scripts/ingest_replay.py` and modify the year/round inside the `__main__` block:
+   ```python
+   race_data = fetch_race_data(2026, 7) # Change parameters as desired
+   ```
+2. Run the script:
+   ```bash
+   python scripts/ingest_replay.py
+   ```
+This will fetch race telemetry using FastF1, cache raw data in `fastf1_cache/`, and output a structured JSON file inside the `data/` directory.
 
 ---
 
 ## 📊 How the Math Works
 
-The engine relies on three mathematical components defined in `STRATEGY_SPEC.md`:
+The engine relies on three mathematical components defined in `docs/STRATEGY_SPEC.md`:
 
 1.  **Fuel Weight Adjustment:**
     $$\text{LapTime}_{\text{adjusted}} = \text{LapTime}_{\text{observed}} + (\text{Total Laps} - \text{Lap Number}) \times \text{Fuel Burn Rate}$$
